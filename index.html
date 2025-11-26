@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Força de Trabalho Ideal - Método Zero Chute</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="manifest" href="manifest.json">
+    
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header class="header">
+        <h1>MÉTODO ZERO CHUTE</h1>
+        <h2>Professor André Locatelli</h2>
+    </header>
+
+    <main class="container">
+        <section class="simulator-box">
+            <h3>📈 Cálculo da Força de Trabalho Ideal</h3>
+            <p class="description">Descubra a quantidade **exata** de colaboradores que sua operação precisa para atender a demanda sem ociosidade ou sobrecarga. Utilize o Método Zero Chute para precisão e controle.</p>
+            
+            <div class="input-group-container">
+                
+                <div class="input-block block-demand">
+                    <h4>1. DEMANDA DE TRABALHO (O que precisa ser feito)</h4>
+                    <div class="input-field">
+                        <label for="volumeTotal">Volume Total de Tarefas por Mês (Ex: Pedidos, Atendimentos):</label>
+                        <input type="number" id="volumeTotal" value="1000" min="1" placeholder="Ex: 1000" required>
+                    </div>
+                    <div class="input-field">
+                        <label for="tempoMedioMinutos">Tempo Médio (em Minutos) para concluir 1 Tarefa:</label>
+                        <input type="number" id="tempoMedioMinutos" value="15" min="1" placeholder="Ex: 15" required>
+                    </div>
+                </div>
+
+                <div class="input-block block-capacity">
+                    <h4>2. CAPACIDADE INDIVIDUAL (O que o funcionário consegue fazer)</h4>
+                    <div class="input-field">
+                        <label for="horasDia">Horas de Trabalho Efetivas por Dia por Funcionário:</label>
+                        <input type="number" id="horasDia" value="8" min="1" max="24" placeholder="Ex: 8" required>
+                    </div>
+                    <div class="input-field">
+                        <label for="diasUteisMes">Dias Úteis de Trabalho por Mês (Ex: 22):</label>
+                        <input type="number" id="diasUteisMes" value="22" min="1" max="31" placeholder="Ex: 22" required>
+                    </div>
+                    <div class="input-field">
+                        <label for="percentualPerdas">Percentual de Pausas/Perdas/Improdutividade (Férias, Feriados, Treinamentos, %):</label>
+                        <input type="number" id="percentualPerdas" value="10" min="0" max="100" placeholder="Ex: 10 (para 10%)" required>
+                    </div>
+                </div>
+            </div>
+
+            <button id="calcularBtn" onclick="calcularForcaTrabalho()">CALCULAR FORÇA DE TRABALHO IDEAL</button>
+
+            <div id="resultadoArea" class="resultado-area" style="display:none;">
+                <h4>✅ Resultados do Método Zero Chute</h4>
+                <div id="resultados" class="result-metrics">
+                    </div>
+                
+                <div class="result-actions">
+                    <button id="limparDadosBtn" onclick="limparDados()">
+                        <span>🗑️</span> Limpar Dados e Refazer
+                    </button>
+                    <button id="copiarBtn" onclick="copiarResultado()">Copiar Resultado</button>
+                    <button id="baixarTxtBtn" onclick="baixarResultadoTxt()">Baixar Resultado em .TXT</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="contact-buttons">
+            <a href="https://wa.me/5534991908166" target="_blank" class="btn whatsapp-btn">
+                <span>💬</span> Contato WhatsApp
+            </a>
+            <a href="https://www.youtube.com/@ProfessorAndr%C3%A9Locatelli" target="_blank" class="btn youtube-btn">
+                <span>▶️</span> Canal do YouTube
+            </a>
+        </div>
+        <p class="creator-info">Criado por André Augusto Locatelli</p>
+    </footer>
+
+    <script src="script.js"></script> 
+    
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registrado com sucesso:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Falha no registro do ServiceWorker:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+:root {
+    --primary-color: #007bff; /* Azul vibrante (Precisão/Controle) */
+    --secondary-color: #343a40; /* Cinza escuro para texto */
+    --accent-color: #28a745; /* Verde para ação (Cálculo) */
+    --demand-color: #fcebeb; /* Fundo Demanda (Clareza) */
+    --capacity-color: #e9f7fe; /* Fundo Capacidade (Contraste) */
+    --background-color: #f4f7f9; /* Fundo mais suave */
+    --card-background: #ffffff;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-heavy: 0 8px 20px rgba(0, 0, 0, 0.15);
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--secondary-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- TOPO E HEADER (Foco na marca) --- */
+.header {
+    background-color: var(--primary-color);
+    color: var(--card-background);
+    text-align: center;
+    padding: 30px 0;
+    box-shadow: var(--shadow-heavy);
+}
+
+.header h1 {
+    font-size: 2.8em;
+    font-weight: 800;
+    margin-bottom: 5px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.header h2 {
+    font-size: 1.2em;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+/* --- CONTEÚDO PRINCIPAL E SIMULADOR --- */
+.container {
+    flex-grow: 1;
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.simulator-box {
+    background: var(--card-background);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-light);
+}
+
+.simulator-box h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 2.2em;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.description {
+    margin-bottom: 30px;
+    font-size: 1em;
+    font-weight: 400;
+}
+
+/* Grupos de Input - Destaque Visual */
+.input-group-container {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.input-block {
+    flex: 1;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.block-demand {
+    background-color: var(--demand-color);
+    border: 1px solid #f8c1c4;
+}
+
+.block-capacity {
+    background-color: var(--capacity-color);
+    border: 1px solid #b3d9ff;
+}
+
+.input-block h4 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 1.2em;
+    color: var(--secondary-color);
+}
+
+.input-field {
+    margin-bottom: 18px;
+}
+
+.input-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-field input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+    outline: none;
+}
+
+/* Botão Principal (CTA Forte) */
+#calcularBtn {
+    width: 100%;
+    padding: 20px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.4em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+    box-shadow: 0 8px 15px rgba(40, 167, 69, 0.5);
+}
+
+#calcularBtn:hover {
+    background-color: #1e7e34;
+    box-shadow: 0 6px 12px rgba(40, 167, 69, 0.6);
+}
+
+#calcularBtn:active {
+    transform: scale(0.98);
+}
+
+/* --- ÁREA DE RESULTADO --- */
+.resultado-area {
+    margin-top: 40px;
+    padding: 25px;
+    border-radius: 12px;
+    background-color: #e9ecef;
+    box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.1);
+}
+
+.resultado-area h4 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    font-size: 1.6em;
+    font-weight: 600;
+}
+
+.result-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.metric-box {
+    background-color: var(--card-background);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Descrição da métrica */
+.metric-description {
+    font-size: 0.8em;
+    font-weight: 400;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #ddd;
+    color: #6c757d;
+}
+
+.metric-box.final-result {
+    grid-column: 1 / -1; 
+    background-color: var(--primary-color);
+    color: var(--card-background);
+    padding: 35px;
+    border: 3px solid #fff;
+}
+
+.metric-box .label {
+    font-size: 0.9em;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+    opacity: 0.9;
+}
+
+.metric-box .value {
+    font-size: 2.2em;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.metric-box.final-result .value {
+    font-size: 4em;
+}
+
+.final-result .metric-description {
+    border-top: 1px dashed rgba(255, 255, 255, 0.5);
+    color: #fff;
+    opacity: 0.9;
+}
+
+/* Ações de Resultado (Botões) */
+.result-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    justify-content: center;
+    flex-wrap: wrap; 
+}
+
+.result-actions button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    display: flex;
+    align-items: center;
+}
+
+.result-actions button span {
+    margin-right: 5px;
+    font-size: 1.1em;
+}
+
+#limparDadosBtn { 
+    background-color: #dc3545; /* Vermelho/perigo para zerar */
+    color: white;
+}
+#limparDadosBtn:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+#copiarBtn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+#copiarBtn:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+#baixarTxtBtn {
+    background-color: #6c757d;
+    color: white;
+}
+
+#baixarTxtBtn:hover {
+    background-color: #5a6268;
+    transform: translateY(-1px);
+}
+
+/* --- RODAPÉ --- */
+.footer {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn span {
+    margin-right: 8px;
+    font-size: 1.2em;
+}
+
+.whatsapp-btn {
+    background-color: #25d366;
+    color: white;
+}
+
+.youtube-btn {
+    background-color: #ff0000;
+    color: white;
+}
+
+.creator-info {
+    font-size: 0.9em;
+    opacity: 0.7;
+    margin-top: 10px;
+}
+
+/* --- MEDIA QUERIES (Responsividade) --- */
+@media (max-width: 992px) {
+    .input-group-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 2em;
+    }
+    
+    .simulator-box h3 {
+        font-size: 1.8em;
+    }
+
+    .result-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-box.final-result .value {
+        font-size: 3em;
+    }
+
+    .result-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .result-actions button {
+        width: 100%; /* Botões de ação em largura total no mobile */
+        justify-content: center;
+    }
+
+    .contact-buttons {
+        flex-direction: column;
+        gap: 10px;
+        padding: 0 20px;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
